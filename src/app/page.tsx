@@ -112,11 +112,11 @@ export default function ResumePage() {
           transition={{ duration: 0.4, delay: 0.25 }}
           className="mt-1.5 sm:mt-2 text-sm sm:text-lg md:text-xl font-medium text-neutral-600 text-center flex items-center justify-center flex-wrap gap-1 sm:gap-1.5 px-2"
         >
-          <span>Aspiring Software Engineer</span>
+          <span>Software Engineer Intern</span>
           <span className="inline-flex items-center align-middle p-0.5 rounded bg-neutral-100 border border-neutral-300">
             <IconStack2 size={15} stroke={2.2} className="text-black" />
           </span>
-          <span>Full-Stack Builder</span>
+          <span>Full Stack &amp; Cloud</span>
         </motion.p>
 
         {/* Quick Contact Line */}
@@ -138,7 +138,7 @@ export default function ResumePage() {
           <span className="hidden xs:inline text-neutral-300">•</span>
           <span className="flex items-center gap-1 whitespace-nowrap">
             <IconMapPin size={13} className="text-black shrink-0" />
-            <span>Kerala, India</span>
+            <span>Thodupuzha, Kerala, India</span>
           </span>
         </motion.div>
       </div>
@@ -167,7 +167,7 @@ export default function ResumePage() {
             </h2>
           </div>
           <p className="text-sm sm:text-[15px] leading-relaxed text-neutral-800 pt-0.5">
-            Final-year Computer Science student with experience in <strong>Full Stack Development</strong>, <strong>React</strong>, <strong>Next.js</strong>, <strong>Firebase</strong>, and <strong>AWS</strong>. Built multilingual web platforms, admin dashboards, and client-facing applications through freelancing and professional work. Passionate about creating scalable digital products with strong user experience and performance optimization.
+            Final-year B.Tech Computer Science student with 2+ years building scalable web applications (<strong>React</strong>, <strong>Next.js</strong>, <strong>Python</strong>, <strong>Firebase</strong>), cloud/CI/CD workflows (<strong>AWS</strong>, <strong>Docker</strong> at NeST Technologies), and deep learning models (<strong>TensorFlow</strong> at Luminar Technolab). Delivered production systems for 1,000+ users and led campus engineering teams (GDG on Campus).
           </p>
         </section>
 
@@ -185,7 +185,7 @@ export default function ResumePage() {
           <div className="pt-0.5">
             <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-1">
               <h3 className="font-bold text-neutral-900 text-sm sm:text-[16px]">B.Tech in Computer Science &amp; Engineering</h3>
-              <span className="text-[11px] sm:text-xs font-semibold text-neutral-500">2023 – Present</span>
+              <span className="text-[11px] sm:text-xs font-semibold text-neutral-500">2023 – 2027 (Expected)</span>
             </div>
             <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-1 mt-0.5">
               <p className="text-xs sm:text-sm text-neutral-700 font-medium">
@@ -214,38 +214,16 @@ export default function ResumePage() {
               <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-1">
                 <div>
                   <h3 className="font-bold text-neutral-900 text-sm sm:text-[16px]">INCIAL</h3>
-                  <p className="text-xs font-semibold text-neutral-800">Frontend Developer &amp; UI/UX Designer</p>
+                  <p className="text-xs font-semibold text-neutral-800">Frontend Developer &amp; Design Head (Intern)</p>
                 </div>
-                <span className="text-[11px] sm:text-xs font-medium text-neutral-500">Mar 2024 – Present</span>
+                <span className="text-[11px] sm:text-xs font-medium text-neutral-500">Mar 2024 – Jun 2026</span>
               </div>
               <ul className="space-y-1 sm:space-y-1.5 text-xs sm:text-sm text-neutral-700 list-disc list-outside pl-4 pt-1">
                 <li>
-                  Built and shipped full-stack web products for clients using React, Next.js, and Tailwind CSS, reducing design-to-dev handoff friction through Figma-aligned components.
+                  Built and shipped client web products with React, Next.js, and Tailwind CSS, reducing design-to-dev handoff friction through Figma-aligned components.
                 </li>
                 <li>
                   Contributed to <a href="https://blaupunkt-ev.com" target="_blank" rel="noopener noreferrer" className="font-medium text-neutral-900 underline decoration-neutral-400 hover:decoration-neutral-900">Blaupunkt EV (blaupunkt-ev.com)</a> — a multilingual production platform with localized routing, animation, and email workflows.
-                </li>
-              </ul>
-            </div>
-
-            {/* Subtle Sub-divider */}
-            <div className="border-t border-dashed border-neutral-200/80" />
-
-            {/* FREELANCE */}
-            <div className="space-y-1.5 sm:space-y-2">
-              <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-1">
-                <div>
-                  <h3 className="font-bold text-neutral-900 text-sm sm:text-[16px]">Freelance</h3>
-                  <p className="text-xs font-semibold text-neutral-800">Frontend Developer</p>
-                </div>
-                <span className="text-[11px] sm:text-xs font-medium text-neutral-500">2023 – Present</span>
-              </div>
-              <ul className="space-y-1 sm:space-y-1.5 text-xs sm:text-sm text-neutral-700 list-disc list-outside pl-4 pt-1">
-                <li>
-                  Developed and launched 5+ web applications with a 90% client satisfaction rate across diverse domains.
-                </li>
-                <li>
-                  Managed full project lifecycle from requirements and design to deployment and client handoff.
                 </li>
               </ul>
             </div>
@@ -265,37 +243,6 @@ export default function ResumePage() {
           </div>
 
           <div className="space-y-5 sm:space-y-6 pt-0.5">
-            {/* Project 1: Blaupunkt EV */}
-            <div className="space-y-1.5 sm:space-y-2">
-              <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-1">
-                <div className="flex items-center gap-1.5 flex-wrap">
-                  <h3 className="font-bold text-neutral-900 text-sm sm:text-[16px]">Blaupunkt EV</h3>
-                  <span className="text-[11px] sm:text-xs text-neutral-500 font-medium">(INCIAL)</span>
-                </div>
-                <div className="flex items-center gap-3 text-[11px] sm:text-xs">
-                  <a 
-                    href="https://blaupunkt-main.vercel.app" 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
-                    className="inline-flex items-center gap-1 font-semibold text-neutral-900 hover:underline"
-                  >
-                    <span>Live Demo</span>
-                    <IconExternalLink size={12} className="text-black" />
-                  </a>
-                  <span className="text-neutral-400">2025</span>
-                </div>
-              </div>
-              <p className="text-xs sm:text-sm text-neutral-700">
-                Built a localization-ready product catalog and contact platform serving international markets with Resend-powered email workflows.
-              </p>
-              <p className="text-[11px] sm:text-xs text-neutral-500 pt-0.5">
-                <strong className="text-neutral-800">Tech Stack:</strong> Next.js, React, Tailwind CSS, next-intl, Framer Motion, PDF-lib.
-              </p>
-            </div>
-
-            {/* Subtle Sub-divider */}
-            <div className="border-t border-dashed border-neutral-200/80" />
-
             {/* Project 2: LightSuvara */}
             <div className="space-y-1.5 sm:space-y-2">
               <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-1">
@@ -317,10 +264,41 @@ export default function ResumePage() {
                 </div>
               </div>
               <p className="text-xs sm:text-sm text-neutral-700">
-                Built the Web Admin Panel managing 1,000+ users across schools, animators, and admins with role-based access, event workflows, grading, and PDF report generation.
+                Built the web admin panel managing 1,000+ users across schools, animators, and admins, with role-based access, event workflows, grading, and PDF report generation.
               </p>
               <p className="text-[11px] sm:text-xs text-neutral-500 pt-0.5">
-                <strong className="text-neutral-800">Tech Stack:</strong> React, TypeScript, Tailwind CSS, Firebase, Vite, Shadcn UI, Recharts.
+                <strong className="text-neutral-800">Tech Stack:</strong> React, Tailwind CSS, Firebase, Vite, Shadcn UI.
+              </p>
+            </div>
+
+            {/* Subtle Sub-divider */}
+            <div className="border-t border-dashed border-neutral-200/80" />
+
+            {/* Project 1: Blaupunkt EV */}
+            <div className="space-y-1.5 sm:space-y-2">
+              <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-1">
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  <h3 className="font-bold text-neutral-900 text-sm sm:text-[16px]">Blaupunkt EV</h3>
+                  <span className="text-[11px] sm:text-xs text-neutral-500 font-medium">(INCIAL)</span>
+                </div>
+                <div className="flex items-center gap-3 text-[11px] sm:text-xs">
+                  <a 
+                    href="https://blaupunkt-main.vercel.app" 
+                    target="_blank" 
+                    rel="noopener noreferrer" 
+                    className="inline-flex items-center gap-1 font-semibold text-neutral-900 hover:underline"
+                  >
+                    <span>Live Demo</span>
+                    <IconExternalLink size={12} className="text-black" />
+                  </a>
+                  <span className="text-neutral-400">2025</span>
+                </div>
+              </div>
+              <p className="text-xs sm:text-sm text-neutral-700">
+                Built a localization-ready product catalog and contact platform serving international markets, with Resend-powered email workflows and PDF generation.
+              </p>
+              <p className="text-[11px] sm:text-xs text-neutral-500 pt-0.5">
+                <strong className="text-neutral-800">Tech Stack:</strong> Next.js, React, Tailwind CSS, next-intl, Framer Motion, PDF-lib.
               </p>
             </div>
 
@@ -331,7 +309,7 @@ export default function ResumePage() {
             <div className="space-y-1.5 sm:space-y-2">
               <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-1">
                 <div className="flex items-center gap-1.5 flex-wrap">
-                  <h3 className="font-bold text-neutral-900 text-sm sm:text-[16px]">Intern-Hub — Centralized Internship Platform</h3>
+                  <h3 className="font-bold text-neutral-900 text-sm sm:text-[16px]">InternHub AJCE — Centralized Internship Platform</h3>
                   <span className="text-[11px] sm:text-xs text-neutral-500 font-medium">(INCIAL)</span>
                 </div>
                 <div className="flex items-center gap-3 text-[11px] sm:text-xs">
@@ -348,7 +326,7 @@ export default function ResumePage() {
                 </div>
               </div>
               <p className="text-xs sm:text-sm text-neutral-700">
-                Built a centralized internship hub for TBI AJCE students, onboarding 100+ users on launch.
+                Contributed to a centralized internship hub for TBI AJCE students, onboarding 100+ users at launch.
               </p>
               <p className="text-[11px] sm:text-xs text-neutral-500 pt-0.5">
                 <strong className="text-neutral-800">Tech Stack:</strong> HTML, CSS, JavaScript.
@@ -370,19 +348,19 @@ export default function ResumePage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3 sm:gap-y-4 pt-0.5 text-xs sm:text-sm">
             <div>
               <span className="font-bold text-neutral-900 block mb-0.5">Languages &amp; Frameworks:</span>
-              <p className="text-neutral-700">React, Next.js, JavaScript, TypeScript, Tailwind CSS, Python, C</p>
+              <p className="text-neutral-700">Python, JavaScript, C, HTML, CSS, React, Next.js, Tailwind CSS, Shadcn UI, Material-UI, Framer Motion, Vite, TensorFlow</p>
             </div>
             <div>
               <span className="font-bold text-neutral-900 block mb-0.5">Design &amp; Creative:</span>
-              <p className="text-neutral-700">Figma, UI/UX Design, Photoshop, Illustrator, Blender, Canva, Adobe Suite</p>
+              <p className="text-neutral-700">Figma, UI/UX Design, Design Systems, Wireframing, Prototyping, Responsive Design, Photoshop, Illustrator, Premiere Pro, Blender</p>
             </div>
             <div>
               <span className="font-bold text-neutral-900 block mb-0.5">Dev Tools &amp; Cloud:</span>
-              <p className="text-neutral-700">Git, Docker, AWS, Firebase, Vercel, Vite, Postman</p>
+              <p className="text-neutral-700">AWS, Docker, CI/CD, Git, Vercel, Firebase</p>
             </div>
             <div>
-              <span className="font-bold text-neutral-900 block mb-0.5">Specializations:</span>
-              <p className="text-neutral-700">AI/ML Integration, Graphic Design, Motion Graphics, 3D Modeling, Multilingual Systems</p>
+              <span className="font-bold text-neutral-900 block mb-0.5">AI / ML:</span>
+              <p className="text-neutral-700">Machine Learning, Deep Learning, Neural Networks (ANN, CNN), Image Classification, NumPy, Pandas</p>
             </div>
           </div>
         </section>
@@ -404,14 +382,13 @@ export default function ResumePage() {
             <div className="space-y-1 sm:space-y-1.5">
               <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-1">
                 <div>
-                  <h3 className="font-bold text-neutral-900 text-sm sm:text-[15px]">DevOps with AI – Industry Immersion Program</h3>
-                  <p className="text-xs text-neutral-600 font-medium">NeST Digital Academy, Kochi</p>
+                  <h3 className="font-bold text-neutral-900 text-sm sm:text-[15px]">DevOps Intern</h3>
+                  <p className="text-xs text-neutral-600 font-medium">NeST Technologies, Kochi</p>
                 </div>
-                <span className="text-[11px] sm:text-xs font-medium text-neutral-500">Feb 2026</span>
+                <span className="text-[11px] sm:text-xs font-medium text-neutral-500">Feb 2026 – Mar 2026</span>
               </div>
               <ul className="space-y-1 text-xs sm:text-sm text-neutral-700 list-disc list-outside pl-4 pt-1">
-                <li>Gained hands-on experience with AWS cloud services and Docker containerization for building deployment pipelines.</li>
-                <li>Explored AI-integrated DevOps tooling and end-to-end CI/CD workflows.</li>
+                <li>Worked with AWS cloud services, Docker containerization, and web development with CI/CD pipelines.</li>
               </ul>
             </div>
 
@@ -425,11 +402,11 @@ export default function ResumePage() {
                   <h3 className="font-bold text-neutral-900 text-sm sm:text-[15px]">Data Science &amp; Deep Learning Intern</h3>
                   <p className="text-xs text-neutral-600 font-medium">Luminar Technolab, Kochi</p>
                 </div>
-                <span className="text-[11px] sm:text-xs font-medium text-neutral-500">Jun 2025 · 1 Month</span>
+                <span className="text-[11px] sm:text-xs font-medium text-neutral-500">Jun 2025</span>
               </div>
               <ul className="space-y-1 text-xs sm:text-sm text-neutral-700 list-disc list-outside pl-4 pt-1">
-                <li>Built and optimized ANNs and CNNs using TensorFlow for image classification, achieving improved accuracy on Food 101 dataset through data augmentation.</li>
-                <li>Designed and deployed a custom deep learning model on Kaggle, completing the full end-to-end AI pipeline from preprocessing to evaluation.</li>
+                <li>Built and optimized ANN and CNN models with TensorFlow, improving Food-101 image classification through data augmentation (rotation, zoom).</li>
+                <li>Tuned optimizers (Adam, SGD) and loss functions, visualized metrics with Matplotlib and Seaborn, and deployed a custom model on Kaggle.</li>
               </ul>
             </div>
           </div>
@@ -449,7 +426,7 @@ export default function ResumePage() {
           <ul className="space-y-2 text-xs sm:text-sm text-neutral-700 list-disc list-outside pl-4 pt-0.5">
             <li>
               <strong className="text-neutral-900">Best Mission Concept Award (Senior Category):</strong>{" "}
-              NASA Space Apps Challenge 2025, Kanjirappally Local Chapter; built an AI model to classify exoplanets from satellite/telescope data as Team Blankspace.
+              NASA Space Apps Challenge 2025; built an AI model to classify exoplanets.
             </li>
             <li>
               <strong className="text-neutral-900">1st Place (out of 150 teams):</strong>{" "}
@@ -476,10 +453,9 @@ export default function ResumePage() {
               </h2>
             </div>
             <ul className="space-y-1 text-xs sm:text-sm text-neutral-700 list-disc list-outside pl-4 pt-0.5">
-              <li><strong>DevOps with AI</strong> — NeST Digital Academy</li>
-              <li><strong>Google UX Design</strong> — Coursera</li>
-              <li><strong>Build a Modern Web App on AWS</strong> — Coursera</li>
-              <li><strong>Postman API Fundamentals</strong> — Postman</li>
+              <li><strong>Cloud Computing</strong> — NPTEL, IIT Kharagpur (2026)</li>
+              <li><strong>Enterprise Data Science</strong> — IBM (2024)</li>
+              <li><strong>Introduction to Front-End Development</strong> — Coursera (2024)</li>
             </ul>
           </section>
 
@@ -492,9 +468,9 @@ export default function ResumePage() {
               </h2>
             </div>
             <ul className="space-y-1 text-xs sm:text-sm text-neutral-700 list-disc list-outside pl-4 pt-0.5">
-              <li><strong>Web Team Lead</strong> — GDG on Campus AJCE</li>
-              <li><strong>Chief Creative Officer (CCO)</strong> — IEDC AJCE</li>
-              <li><strong>Tech Lead</strong> — Blankspace</li>
+              <li><strong>Web Team Lead</strong> — GDG on Campus AJCE (Oct 2025 – Apr 2026)</li>
+              <li><strong>Professional Organizer</strong> — GDG on Campus AJCE (Nov 2026 – Present)</li>
+              <li><strong>Chief Creative Officer (CCO)</strong> — MakerHub IEDC AJCE (Jul 2025 – Apr 2026)</li>
             </ul>
           </section>
         </div>
@@ -506,7 +482,7 @@ export default function ResumePage() {
         <div className="my-6 sm:my-8 pt-1 sm:pt-2 flex justify-center">
           <a
             href="/resume/Abin_Varghese_Resume.pdf"
-            download="Abin_Varghese_Resume.pdf"
+            download="Abin Varghese_resume.pdf"
             className="group inline-flex items-center justify-between gap-3 sm:gap-8 rounded-xl sm:rounded-2xl border border-neutral-300/90 bg-white/95 px-4 py-3.5 sm:px-6 sm:py-4.5 shadow-2xs transition hover:border-black hover:shadow-xs w-full max-w-md"
           >
             <div className="flex items-center gap-3 sm:gap-3.5 min-w-0">
