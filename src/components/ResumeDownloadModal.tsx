@@ -39,7 +39,7 @@ export default function ResumeDownloadModal({ isOpen, onClose }: ResumeDownloadM
     subtitle: "Full-Stack, React, Next.js, Cloud & Systems",
     badge: "Official Document",
     pdfUrl: "/resume/Abin_Varghese_Resume.pdf",
-    filename: "Abin_Varghese_Resume.pdf",
+    filename: "Abin Varghese_resume.pdf",
   };
 
   return (
