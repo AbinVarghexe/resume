@@ -1,559 +1,369 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
-import { 
-  IconStack2,
-  IconArrowUpRight,
-  IconFileText,
-  IconDownload,
-  IconBriefcase,
-  IconCode,
-  IconCertificate,
-  IconTrophy,
-  IconUsers,
-  IconSchool,
-  IconExternalLink,
-  IconMail,
-  IconPhone,
-  IconMapPin
-} from "@tabler/icons-react";
-import ResumePaperLayout from "@/components/ResumePaperLayout";
-import ResumeDock from "@/components/ResumeDock";
+import {
+  ArrowUpRight,
+  Download,
+  Mail,
+  MapPin,
+  Phone,
+} from "lucide-react";
+import { RESUME_DATA } from "@/data/resume";
+import BlurFade from "@/components/BlurFade";
+import DockNav from "@/components/DockNav";
+import FlickeringGridBanner from "@/components/FlickeringGridBanner";
+import OrgBadge from "@/components/OrgBadge";
+import ProjectCard from "@/components/ProjectCard";
 import ResumeDownloadModal from "@/components/ResumeDownloadModal";
+import SectionDivider from "@/components/SectionDivider";
+import SkillIcon from "@/components/SkillIcon";
+import WorkAccordion from "@/components/WorkAccordion";
 
 export default function ResumePage() {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const {
+    profile,
+    summary,
+    experience,
+    education,
+    skillGroups,
+    projects,
+    achievements,
+    certifications,
+  } = RESUME_DATA;
 
   return (
-    <ResumePaperLayout>
-      {/* ── 1. Top Navigation Pill ── */}
-      <div className="flex justify-center">
-        <motion.a
-          initial={{ opacity: 0, y: -8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4 }}
-          href="https://abinvarghese.app"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group inline-flex items-center gap-2 rounded-full border border-neutral-300/80 bg-white/90 px-4 py-1.5 text-xs font-semibold text-neutral-600 shadow-2xs backdrop-blur-xs transition hover:border-neutral-500 hover:text-neutral-900"
-        >
-          <span className="flex h-2 w-2 rounded-full bg-neutral-400 ring-2 ring-neutral-200 group-hover:bg-neutral-900 transition" />
-          <span className="text-[10px] text-neutral-400">▶</span>
-          <span>abinvarghese.app</span>
-        </motion.a>
-      </div>
+    <div className="relative min-h-dvh bg-background text-foreground">
+      <FlickeringGridBanner />
 
-      {/* ── 2. Profile Avatar (Rounded Hexagonal Shape) & Identity ── */}
-      <div className="mt-4 sm:mt-8 md:mt-10 flex flex-col items-center text-center">
-        <motion.div
-          initial={{ scale: 0.9, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="relative flex items-center justify-center"
-        >
-          {/* 8-Lobed Scalloped Avatar Container */}
-          <div className="relative w-32 h-32 sm:w-44 sm:h-44 md:w-48 md:h-48 filter drop-shadow-[0_12px_24px_rgba(0,0,0,0.18)] sm:drop-shadow-[0_16px_32px_rgba(0,0,0,0.20)]">
-            {/* White Outer Border Mask Layer */}
-            <div 
-              className="absolute inset-0 bg-white"
-              style={{
-                WebkitMaskImage: "url(/avatar-mask.png)",
-                maskImage: "url(/avatar-mask.png)",
-                WebkitMaskSize: "contain",
-                maskSize: "contain",
-                WebkitMaskRepeat: "no-repeat",
-                maskRepeat: "no-repeat",
-                WebkitMaskPosition: "center",
-                maskPosition: "center",
-              }}
-            />
+      <main
+        id="top"
+        className="relative z-10 mx-auto flex min-h-dvh w-full max-w-2xl flex-col gap-12 px-5 pt-14 pb-28 sm:gap-14 sm:px-6 sm:pt-24 sm:pb-32"
+      >
+        {/* ── 1. Hero ── */}
+        <section id="hero">
+          <div className="flex flex-col-reverse justify-between gap-6 sm:flex-row sm:items-center">
+            <div className="flex-1 space-y-2.5">
+              <BlurFade delay={0.04}>
+                <h1 className="text-3xl font-semibold tracking-tighter text-foreground sm:text-4xl lg:text-5xl">
+                  {profile.name}
+                </h1>
+              </BlurFade>
 
-            {/* Inset Profile Photo Layer */}
-            <div 
-              className="absolute inset-[3px] sm:inset-[4px] bg-[#f5f2eb] overflow-hidden"
-              style={{
-                WebkitMaskImage: "url(/avatar-mask.png)",
-                maskImage: "url(/avatar-mask.png)",
-                WebkitMaskSize: "contain",
-                maskSize: "contain",
-                WebkitMaskRepeat: "no-repeat",
-                maskRepeat: "no-repeat",
-                WebkitMaskPosition: "center",
-                maskPosition: "center",
-              }}
+              <BlurFade delay={0.08}>
+                <p className="text-base font-medium text-muted-foreground sm:text-lg">
+                  {profile.role}
+                </p>
+              </BlurFade>
+
+              <BlurFade delay={0.12}>
+                <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5 pt-1 text-xs text-muted-foreground">
+                  <span className="inline-flex items-center gap-1">
+                    <MapPin className="size-3.5 shrink-0" aria-hidden="true" />
+                    <span>{profile.location}</span>
+                  </span>
+                  <a
+                    href={`mailto:${profile.email}`}
+                    className="inline-flex items-center gap-1 transition-colors hover:text-foreground"
+                  >
+                    <Mail className="size-3.5 shrink-0" aria-hidden="true" />
+                    <span>{profile.email}</span>
+                  </a>
+                  <a
+                    href={profile.phoneHref}
+                    className="inline-flex items-center gap-1 transition-colors hover:text-foreground"
+                  >
+                    <Phone className="size-3.5 shrink-0" aria-hidden="true" />
+                    <span className="tabular-nums">{profile.phone}</span>
+                  </a>
+                </div>
+              </BlurFade>
+
+              <BlurFade delay={0.16}>
+                <div className="no-print flex flex-wrap items-center gap-2 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setIsModalOpen(true)}
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-primary px-3.5 py-1.5 text-xs font-medium text-primary-foreground shadow-2xs transition-opacity hover:opacity-90"
+                  >
+                    <Download className="size-3.5" aria-hidden="true" />
+                    <span>Download Resume</span>
+                  </button>
+                  <a
+                    href={profile.website}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 rounded-lg border border-border bg-card px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-muted"
+                  >
+                    <span>{profile.websiteLabel}</span>
+                    <ArrowUpRight className="size-3.5 text-muted-foreground" aria-hidden="true" />
+                  </a>
+                </div>
+              </BlurFade>
+            </div>
+
+            <BlurFade delay={0.08} className="shrink-0">
+              <div className="relative size-24 overflow-hidden rounded-full border border-border bg-muted shadow-lg ring-4 ring-muted md:size-32">
+                <Image
+                  src={profile.avatar}
+                  alt={profile.name}
+                  fill
+                  priority
+                  sizes="(max-width: 768px) 96px, 128px"
+                  className="object-cover object-top"
+                />
+              </div>
+            </BlurFade>
+          </div>
+        </section>
+
+        {/* ── 2. About / Summary ── */}
+        <section id="about" className="flex flex-col gap-y-3">
+          <BlurFade delay={0.18}>
+            <h2 className="text-xl font-bold tracking-tight text-foreground">
+              About
+            </h2>
+          </BlurFade>
+          <BlurFade delay={0.22}>
+            <p className="text-pretty text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
+              {summary}
+            </p>
+          </BlurFade>
+        </section>
+
+        {/* ── 3. Work Experience ── */}
+        <BlurFade delay={0.24}>
+          <WorkAccordion items={experience} />
+        </BlurFade>
+
+        {/* ── 4. Education ── */}
+        <section id="education" className="flex flex-col gap-y-5">
+          <h2 className="text-xl font-bold tracking-tight text-foreground">
+            Education
+          </h2>
+          <div className="flex flex-col gap-5">
+            {education.map((edu) => (
+              <div key={edu.id} className="flex items-start gap-x-3">
+                <OrgBadge name={edu.institution} logo={edu.logo} logoBg={edu.logoBg} />
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-2">
+                    <h3 className="text-sm font-semibold leading-snug text-foreground sm:text-[15px]">
+                      {edu.institution}
+                    </h3>
+                    <time className="shrink-0 font-mono text-[11px] tabular-nums text-muted-foreground sm:text-right sm:text-xs">
+                      {edu.period}
+                    </time>
+                  </div>
+                  <p className="mt-0.5 text-xs text-muted-foreground sm:text-[13px]">
+                    {edu.degree} ·{" "}
+                    <span className="font-medium text-foreground">{edu.cgpa}</span>
+                    <span className="text-muted-foreground/70"> · {edu.location}</span>
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* ── 5. Skills ── */}
+        <section id="skills" className="flex flex-col gap-y-4">
+          <h2 className="text-xl font-bold tracking-tight text-foreground">
+            Skills
+          </h2>
+          <div className="flex flex-col gap-3.5">
+            {skillGroups.map((group) => (
+              <div key={group.category} className="space-y-2">
+                <h3 className="font-mono text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+                  {group.category}
+                </h3>
+                <div className="flex flex-wrap gap-2">
+                  {group.items.map((skill) => (
+                    <span
+                      key={skill}
+                      className="inline-flex h-8 w-fit items-center gap-1.5 rounded-xl border border-border bg-card px-3 text-xs font-medium text-foreground ring-2 ring-border/20 sm:text-[13px]"
+                    >
+                      <SkillIcon name={skill} />
+                      <span>{skill}</span>
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* ── 6. Projects ── */}
+        <section id="projects" className="flex flex-col gap-y-8 pt-2">
+          <SectionDivider
+            badge="My Projects"
+            title="Featured Projects"
+            description="Production dashboards, localization-ready web platforms, and campus engineering builds."
+          />
+
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+            {projects.map((project) => (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                className={project.featured ? "sm:col-span-2" : ""}
+              />
+            ))}
+          </div>
+        </section>
+
+        {/* ── 7. Achievements & Hackathons ── */}
+        <section id="achievements" className="flex flex-col gap-y-8 pt-2">
+          <SectionDivider
+            badge="Achievements"
+            title="Honors & Hackathons"
+            description="Recognition from national and international hackathons across AI/ML and UI/UX engineering."
+          />
+
+          <div className="relative pl-1">
+            {achievements.map((item, idx) => {
+              const isLast = idx === achievements.length - 1;
+              return (
+                <div
+                  key={item.id}
+                  className={`relative flex gap-4 ${isLast ? "" : "pb-7"}`}
+                >
+                  {!isLast ? (
+                    <span
+                      aria-hidden="true"
+                      className="absolute bottom-0 left-[19px] top-10 w-px bg-border"
+                    />
+                  ) : null}
+
+                  <div className="relative z-10">
+                    <OrgBadge name={item.event} logo={item.logo} logoBg={item.logoBg} />
+                  </div>
+
+                  <div className="min-w-0 flex-1 space-y-1 pt-0.5">
+                    <time className="block font-mono text-xs tabular-nums text-muted-foreground">
+                      {item.year}
+                    </time>
+                    <h3 className="text-sm font-semibold leading-snug text-foreground sm:text-[15px]">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs font-medium text-muted-foreground">
+                      {item.event}
+                    </p>
+                    <p className="text-xs leading-relaxed text-muted-foreground sm:text-[13px]">
+                      {item.description}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* ── 8. Certifications ── */}
+        <section id="certifications" className="flex flex-col gap-y-5">
+          <h2 className="text-xl font-bold tracking-tight text-foreground">
+            Certifications
+          </h2>
+          <div className="flex flex-col gap-4">
+            {certifications.map((cert) => (
+              <div
+                key={cert.id}
+                className="flex items-center justify-between gap-x-3"
+              >
+                <div className="flex min-w-0 items-center gap-x-3">
+                  <OrgBadge
+                    name={cert.issuer}
+                    logo={cert.logo}
+                    logoBg={cert.logoBg}
+                    monogram={cert.monogram}
+                  />
+                  <div className="min-w-0">
+                    <h3 className="text-sm font-semibold leading-snug text-foreground sm:text-[15px]">
+                      {cert.title}
+                    </h3>
+                    <p className="mt-0.5 text-xs text-muted-foreground">
+                      {cert.issuer}
+                    </p>
+                  </div>
+                </div>
+                <time className="shrink-0 text-right font-mono text-[11px] tabular-nums text-muted-foreground sm:text-xs">
+                  {cert.year}
+                </time>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* ── 9. Contact ── */}
+        <section id="contact" className="pt-4">
+          <div className="relative overflow-visible rounded-xl border border-border bg-card p-8 text-center sm:p-10">
+            <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-xl border border-border bg-primary px-4 py-1 text-xs font-medium text-primary-foreground shadow-2xs sm:text-sm">
+              Contact
+            </span>
+
+            <div
+              aria-hidden="true"
+              className="no-print pointer-events-none absolute inset-x-0 top-0 h-1/2 overflow-hidden rounded-t-xl"
             >
-              <Image
-                src="/abin-varghese.png"
-                alt="Abin Varghese"
-                fill
-                priority
-                className="object-cover object-top scale-105"
+              <div
+                className="bg-dot-grid h-full w-full text-foreground/[0.08]"
+                style={{
+                  maskImage: "linear-gradient(to bottom, black, transparent)",
+                  WebkitMaskImage: "linear-gradient(to bottom, black, transparent)",
+                }}
               />
             </div>
-          </div>
-        </motion.div>
 
-        {/* ── Massive Name Heading ── */}
-        <motion.h1
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="mt-4 sm:mt-5 text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tight text-neutral-950 text-center leading-[1.08]"
-        >
-          Abin Varghese
-        </motion.h1>
-
-        {/* ── Sub-header / Role ── */}
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.4, delay: 0.25 }}
-          className="mt-1.5 sm:mt-2 text-sm sm:text-lg md:text-xl font-medium text-neutral-600 text-center flex items-center justify-center flex-wrap gap-1 sm:gap-1.5 px-2"
-        >
-          <span>Software Engineer Intern</span>
-          <span className="inline-flex items-center align-middle p-0.5 rounded bg-neutral-100 border border-neutral-300">
-            <IconStack2 size={15} stroke={2.2} className="text-black" />
-          </span>
-          <span>Full Stack &amp; Cloud</span>
-        </motion.p>
-
-        {/* Quick Contact Line */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.4, delay: 0.3 }}
-          className="mt-2.5 sm:mt-3 flex flex-wrap items-center justify-center gap-x-3 sm:gap-x-4 gap-y-1 text-xs text-neutral-600 font-medium px-2"
-        >
-          <a href="mailto:abinnnvarghese@gmail.com" className="hover:text-neutral-900 transition flex items-center gap-1 break-all">
-            <IconMail size={13} className="text-black shrink-0" />
-            <span>abinnnvarghese@gmail.com</span>
-          </a>
-          <span className="hidden xs:inline text-neutral-300">•</span>
-          <a href="tel:+916282824259" className="hover:text-neutral-900 transition flex items-center gap-1 whitespace-nowrap">
-            <IconPhone size={13} className="text-black shrink-0" />
-            <span>+91 6282824259</span>
-          </a>
-          <span className="hidden xs:inline text-neutral-300">•</span>
-          <span className="flex items-center gap-1 whitespace-nowrap">
-            <IconMapPin size={13} className="text-black shrink-0" />
-            <span>Thodupuzha, Kerala, India</span>
-          </span>
-        </motion.div>
-      </div>
-
-      {/* ── 3. Floating iOS-Style App Icon Dock ── */}
-      <motion.div
-        initial={{ opacity: 0, y: 15 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.35 }}
-      >
-        <ResumeDock onOpenResumeModal={() => setIsModalOpen(true)} />
-      </motion.div>
-
-      {/* ── 4. Full Structured Resume Document (Clean Line Breakers, No Boxes) ── */}
-      <motion.div
-        initial={{ opacity: 0, y: 15 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.45 }}
-        className="space-y-6 sm:space-y-8 text-sm sm:text-[15px] leading-relaxed text-neutral-700 max-w-3xl lg:max-w-4xl mx-auto pt-2 sm:pt-4"
-      >
-        {/* ── SECTION: Summary ── */}
-        <section className="space-y-2">
-          <div className="flex items-center gap-2 pb-1.5 border-b border-neutral-300/90">
-            <h2 className="text-xs sm:text-sm font-black uppercase tracking-wider text-neutral-950">
-              Summary
-            </h2>
-          </div>
-          <p className="text-sm sm:text-[15px] leading-relaxed text-neutral-800 pt-0.5">
-            Final-year B.Tech Computer Science student with 2+ years building scalable web applications (<strong>React</strong>, <strong>Next.js</strong>, <strong>Python</strong>, <strong>Firebase</strong>), cloud/CI/CD workflows (<strong>AWS</strong>, <strong>Docker</strong> at NeST Technologies), and deep learning models (<strong>TensorFlow</strong> at Luminar Technolab). Delivered production systems for 1,000+ users and led campus engineering teams (GDG on Campus).
-          </p>
-        </section>
-
-        {/* Line Breaker */}
-        <hr className="border-neutral-200/90" />
-
-        {/* ── SECTION: Education ── */}
-        <section className="space-y-2.5 sm:space-y-3">
-          <div className="flex items-center gap-2 pb-1.5 border-b border-neutral-300/90">
-            <IconSchool size={16} className="text-black shrink-0" />
-            <h2 className="text-xs sm:text-sm font-black uppercase tracking-wider text-neutral-950">
-              Education
-            </h2>
-          </div>
-          <div className="pt-0.5">
-            <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-1">
-              <h3 className="font-bold text-neutral-900 text-sm sm:text-[16px]">B.Tech in Computer Science &amp; Engineering</h3>
-              <span className="text-[11px] sm:text-xs font-semibold text-neutral-500">2023 – 2027 (Expected)</span>
-            </div>
-            <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-1 mt-0.5">
-              <p className="text-xs sm:text-sm text-neutral-700 font-medium">
-                Amal Jyothi College of Engineering (Autonomous), Kanjirappally
-              </p>
-              <span className="text-[11px] sm:text-xs font-bold text-neutral-900">CGPA: 7.39</span>
-            </div>
-          </div>
-        </section>
-
-        {/* Line Breaker */}
-        <hr className="border-neutral-200/90" />
-
-        {/* ── SECTION: Work Experience ── */}
-        <section className="space-y-4 sm:space-y-5">
-          <div className="flex items-center gap-2 pb-1.5 border-b border-neutral-300/90">
-            <IconBriefcase size={16} className="text-black shrink-0" />
-            <h2 className="text-xs sm:text-sm font-black uppercase tracking-wider text-neutral-950">
-              Work Experience
-            </h2>
-          </div>
-
-          <div className="space-y-5 sm:space-y-6 pt-0.5">
-            {/* INCIAL */}
-            <div className="space-y-1.5 sm:space-y-2">
-              <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-1">
-                <div>
-                  <h3 className="font-bold text-neutral-900 text-sm sm:text-[16px]">INCIAL</h3>
-                  <p className="text-xs font-semibold text-neutral-800">Frontend Developer &amp; Design Head (Intern)</p>
-                </div>
-                <span className="text-[11px] sm:text-xs font-medium text-neutral-500">Mar 2024 – Jun 2026</span>
-              </div>
-              <ul className="space-y-1 sm:space-y-1.5 text-xs sm:text-sm text-neutral-700 list-disc list-outside pl-4 pt-1">
-                <li>
-                  Built and shipped client web products with React, Next.js, and Tailwind CSS, reducing design-to-dev handoff friction through Figma-aligned components.
-                </li>
-                <li>
-                  Contributed to <a href="https://blaupunkt-ev.com" target="_blank" rel="noopener noreferrer" className="font-medium text-neutral-900 underline decoration-neutral-400 hover:decoration-neutral-900">Blaupunkt EV (blaupunkt-ev.com)</a> — a multilingual production platform with localized routing, animation, and email workflows.
-                </li>
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        {/* Line Breaker */}
-        <hr className="border-neutral-200/90" />
-
-        {/* ── SECTION: Technical Projects ── */}
-        <section className="space-y-4 sm:space-y-5">
-          <div className="flex items-center gap-2 pb-1.5 border-b border-neutral-300/90">
-            <IconCode size={16} className="text-black shrink-0" />
-            <h2 className="text-xs sm:text-sm font-black uppercase tracking-wider text-neutral-950">
-              Featured Projects
-            </h2>
-          </div>
-
-          <div className="space-y-5 sm:space-y-6 pt-0.5">
-            {/* Project 2: LightSuvara */}
-            <div className="space-y-1.5 sm:space-y-2">
-              <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-1">
-                <div className="flex items-center gap-1.5 flex-wrap">
-                  <h3 className="font-bold text-neutral-900 text-sm sm:text-[16px]">LightSuvara — Educational Admin Dashboard</h3>
-                  <span className="text-[11px] sm:text-xs text-neutral-500 font-medium">(Team Project)</span>
-                </div>
-                <div className="flex items-center gap-3 text-[11px] sm:text-xs">
-                  <a 
-                    href="https://light-suvara-web-app.vercel.app" 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
-                    className="inline-flex items-center gap-1 font-semibold text-neutral-900 hover:underline"
-                  >
-                    <span>Live Demo</span>
-                    <IconExternalLink size={12} className="text-black" />
-                  </a>
-                  <span className="text-neutral-400">2026</span>
-                </div>
-              </div>
-              <p className="text-xs sm:text-sm text-neutral-700">
-                Built the web admin panel managing 1,000+ users across schools, animators, and admins, with role-based access, event workflows, grading, and PDF report generation.
-              </p>
-              <p className="text-[11px] sm:text-xs text-neutral-500 pt-0.5">
-                <strong className="text-neutral-800">Tech Stack:</strong> React, Tailwind CSS, Firebase, Vite, Shadcn UI.
-              </p>
-            </div>
-
-            {/* Subtle Sub-divider */}
-            <div className="border-t border-dashed border-neutral-200/80" />
-
-            {/* Project 1: Blaupunkt EV */}
-            <div className="space-y-1.5 sm:space-y-2">
-              <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-1">
-                <div className="flex items-center gap-1.5 flex-wrap">
-                  <h3 className="font-bold text-neutral-900 text-sm sm:text-[16px]">Blaupunkt EV</h3>
-                  <span className="text-[11px] sm:text-xs text-neutral-500 font-medium">(INCIAL)</span>
-                </div>
-                <div className="flex items-center gap-3 text-[11px] sm:text-xs">
-                  <a 
-                    href="https://blaupunkt-main.vercel.app" 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
-                    className="inline-flex items-center gap-1 font-semibold text-neutral-900 hover:underline"
-                  >
-                    <span>Live Demo</span>
-                    <IconExternalLink size={12} className="text-black" />
-                  </a>
-                  <span className="text-neutral-400">2025</span>
-                </div>
-              </div>
-              <p className="text-xs sm:text-sm text-neutral-700">
-                Built a localization-ready product catalog and contact platform serving international markets, with Resend-powered email workflows and PDF generation.
-              </p>
-              <p className="text-[11px] sm:text-xs text-neutral-500 pt-0.5">
-                <strong className="text-neutral-800">Tech Stack:</strong> Next.js, React, Tailwind CSS, next-intl, Framer Motion, PDF-lib.
-              </p>
-            </div>
-
-            {/* Subtle Sub-divider */}
-            <div className="border-t border-dashed border-neutral-200/80" />
-
-            {/* Project 3: Intern-Hub */}
-            <div className="space-y-1.5 sm:space-y-2">
-              <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-1">
-                <div className="flex items-center gap-1.5 flex-wrap">
-                  <h3 className="font-bold text-neutral-900 text-sm sm:text-[16px]">InternHub AJCE — Centralized Internship Platform</h3>
-                  <span className="text-[11px] sm:text-xs text-neutral-500 font-medium">(INCIAL)</span>
-                </div>
-                <div className="flex items-center gap-3 text-[11px] sm:text-xs">
-                  <a 
-                    href="https://intern-hub-sable.vercel.app" 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
-                    className="inline-flex items-center gap-1 font-semibold text-neutral-900 hover:underline"
-                  >
-                    <span>Live Demo</span>
-                    <IconExternalLink size={12} className="text-black" />
-                  </a>
-                  <span className="text-neutral-400">2024</span>
-                </div>
-              </div>
-              <p className="text-xs sm:text-sm text-neutral-700">
-                Contributed to a centralized internship hub for TBI AJCE students, onboarding 100+ users at launch.
-              </p>
-              <p className="text-[11px] sm:text-xs text-neutral-500 pt-0.5">
-                <strong className="text-neutral-800">Tech Stack:</strong> HTML, CSS, JavaScript.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* Line Breaker */}
-        <hr className="border-neutral-200/90" />
-
-        {/* ── SECTION: Technical Skills ── */}
-        <section className="space-y-3 sm:space-y-3.5">
-          <div className="flex items-center gap-2 pb-1.5 border-b border-neutral-300/90">
-            <h2 className="text-xs sm:text-sm font-black uppercase tracking-wider text-neutral-950">
-              Skills &amp; Capabilities
-            </h2>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3 sm:gap-y-4 pt-0.5 text-xs sm:text-sm">
-            <div>
-              <span className="font-bold text-neutral-900 block mb-0.5">Languages &amp; Frameworks:</span>
-              <p className="text-neutral-700">Python, JavaScript, C, HTML, CSS, React, Next.js, Tailwind CSS, Shadcn UI, Material-UI, Framer Motion, Vite, TensorFlow</p>
-            </div>
-            <div>
-              <span className="font-bold text-neutral-900 block mb-0.5">Design &amp; Creative:</span>
-              <p className="text-neutral-700">Figma, UI/UX Design, Design Systems, Wireframing, Prototyping, Responsive Design, Photoshop, Illustrator, Premiere Pro, Blender</p>
-            </div>
-            <div>
-              <span className="font-bold text-neutral-900 block mb-0.5">Dev Tools &amp; Cloud:</span>
-              <p className="text-neutral-700">AWS, Docker, CI/CD, Git, Vercel, Firebase</p>
-            </div>
-            <div>
-              <span className="font-bold text-neutral-900 block mb-0.5">AI / ML:</span>
-              <p className="text-neutral-700">Machine Learning, Deep Learning, Neural Networks (ANN, CNN), Image Classification, NumPy, Pandas</p>
-            </div>
-          </div>
-        </section>
-
-        {/* Line Breaker */}
-        <hr className="border-neutral-200/90" />
-
-        {/* ── SECTION: Internships ── */}
-        <section className="space-y-3.5 sm:space-y-4">
-          <div className="flex items-center gap-2 pb-1.5 border-b border-neutral-300/90">
-            <IconBriefcase size={16} className="text-black shrink-0" />
-            <h2 className="text-xs sm:text-sm font-black uppercase tracking-wider text-neutral-950">
-              Internships
-            </h2>
-          </div>
-
-          <div className="space-y-4 sm:space-y-5 pt-0.5">
-            {/* NeST */}
-            <div className="space-y-1 sm:space-y-1.5">
-              <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-1">
-                <div>
-                  <h3 className="font-bold text-neutral-900 text-sm sm:text-[15px]">DevOps Intern</h3>
-                  <p className="text-xs text-neutral-600 font-medium">NeST Technologies, Kochi</p>
-                </div>
-                <span className="text-[11px] sm:text-xs font-medium text-neutral-500">Feb 2026 – Mar 2026</span>
-              </div>
-              <ul className="space-y-1 text-xs sm:text-sm text-neutral-700 list-disc list-outside pl-4 pt-1">
-                <li>Worked with AWS cloud services, Docker containerization, and web development with CI/CD pipelines.</li>
-              </ul>
-            </div>
-
-            {/* Subtle Sub-divider */}
-            <div className="border-t border-dashed border-neutral-200/80" />
-
-            {/* Luminar */}
-            <div className="space-y-1 sm:space-y-1.5">
-              <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-1">
-                <div>
-                  <h3 className="font-bold text-neutral-900 text-sm sm:text-[15px]">Data Science &amp; Deep Learning Intern</h3>
-                  <p className="text-xs text-neutral-600 font-medium">Luminar Technolab, Kochi</p>
-                </div>
-                <span className="text-[11px] sm:text-xs font-medium text-neutral-500">Jun 2025</span>
-              </div>
-              <ul className="space-y-1 text-xs sm:text-sm text-neutral-700 list-disc list-outside pl-4 pt-1">
-                <li>Built and optimized ANN and CNN models with TensorFlow, improving Food-101 image classification through data augmentation (rotation, zoom).</li>
-                <li>Tuned optimizers (Adam, SGD) and loss functions, visualized metrics with Matplotlib and Seaborn, and deployed a custom model on Kaggle.</li>
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        {/* Line Breaker */}
-        <hr className="border-neutral-200/90" />
-
-        {/* ── SECTION: Achievements & Awards ── */}
-        <section className="space-y-2.5 sm:space-y-3">
-          <div className="flex items-center gap-2 pb-1.5 border-b border-neutral-300/90">
-            <IconTrophy size={16} className="text-black shrink-0" />
-            <h2 className="text-xs sm:text-sm font-black uppercase tracking-wider text-neutral-950">
-              Honors &amp; Hackathon Awards
-            </h2>
-          </div>
-          <ul className="space-y-2 text-xs sm:text-sm text-neutral-700 list-disc list-outside pl-4 pt-0.5">
-            <li>
-              <strong className="text-neutral-900">Best Mission Concept Award (Senior Category):</strong>{" "}
-              NASA Space Apps Challenge 2025; built an AI model to classify exoplanets.
-            </li>
-            <li>
-              <strong className="text-neutral-900">1st Place (out of 150 teams):</strong>{" "}
-              UI/UX Hackathon by ACM AJCE, 2025.
-            </li>
-            <li>
-              <strong className="text-neutral-900">Selected for Smart India Hackathon (SIH):</strong>{" "}
-              Institutional Level Finalist, 2024.
-            </li>
-          </ul>
-        </section>
-
-        {/* Line Breaker */}
-        <hr className="border-neutral-200/90" />
-
-        {/* ── SECTION: Certifications & Leadership ── */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 pt-0.5">
-          {/* Certifications */}
-          <section className="space-y-2 sm:space-y-2.5">
-            <div className="flex items-center gap-2 pb-1.5 border-b border-neutral-300/90">
-              <IconCertificate size={16} className="text-black shrink-0" />
-              <h2 className="text-xs sm:text-sm font-black uppercase tracking-wider text-neutral-950">
-                Certifications
+            <div className="relative z-10 mx-auto max-w-md space-y-3">
+              <h2 className="text-3xl font-bold tracking-tighter text-foreground sm:text-4xl">
+                Get in Touch
               </h2>
-            </div>
-            <ul className="space-y-1 text-xs sm:text-sm text-neutral-700 list-disc list-outside pl-4 pt-0.5">
-              <li><strong>Cloud Computing</strong> — NPTEL, IIT Kharagpur (2026)</li>
-              <li><strong>Enterprise Data Science</strong> — IBM (2024)</li>
-              <li><strong>Introduction to Front-End Development</strong> — Coursera (2024)</li>
-            </ul>
-          </section>
+              <p className="text-balance text-sm leading-relaxed text-muted-foreground">
+                Open to frontend, full-stack, and product engineering roles. Reach me directly at{" "}
+                <a
+                  href={`mailto:${profile.email}`}
+                  className="font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
+                >
+                  {profile.email}
+                </a>{" "}
+                or call{" "}
+                <a
+                  href={profile.phoneHref}
+                  className="font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
+                >
+                  {profile.phone}
+                </a>
+                .
+              </p>
 
-          {/* Leadership */}
-          <section className="space-y-2 sm:space-y-2.5">
-            <div className="flex items-center gap-2 pb-1.5 border-b border-neutral-300/90">
-              <IconUsers size={16} className="text-black shrink-0" />
-              <h2 className="text-xs sm:text-sm font-black uppercase tracking-wider text-neutral-950">
-                Leadership &amp; Community
-              </h2>
-            </div>
-            <ul className="space-y-1 text-xs sm:text-sm text-neutral-700 list-disc list-outside pl-4 pt-0.5">
-              <li><strong>Web Team Lead</strong> — GDG on Campus AJCE (Oct 2025 – Apr 2026)</li>
-              <li><strong>Professional Organizer</strong> — GDG on Campus AJCE (Nov 2026 – Present)</li>
-              <li><strong>Chief Creative Officer (CCO)</strong> — MakerHub IEDC AJCE (Jul 2025 – Apr 2026)</li>
-            </ul>
-          </section>
-        </div>
-
-        {/* Line Breaker */}
-        <hr className="border-neutral-200/90" />
-
-        {/* ── SECTION: Instant Developer CV Action (Design Deck Removed) ── */}
-        <div className="my-6 sm:my-8 pt-1 sm:pt-2 flex justify-center">
-          <a
-            href="/resume/Abin_Varghese_Resume.pdf"
-            download="Abin Varghese_resume.pdf"
-            className="group inline-flex items-center justify-between gap-3 sm:gap-8 rounded-xl sm:rounded-2xl border border-neutral-300/90 bg-white/95 px-4 py-3.5 sm:px-6 sm:py-4.5 shadow-2xs transition hover:border-black hover:shadow-xs w-full max-w-md"
-          >
-            <div className="flex items-center gap-3 sm:gap-3.5 min-w-0">
-              <div className="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-lg sm:rounded-xl bg-black text-white shadow-2xs">
-                <IconFileText size={20} stroke={2} className="text-white" />
-              </div>
-              <div className="text-left min-w-0">
-                <p className="text-sm font-bold text-neutral-900 leading-tight truncate">Download Developer CV</p>
-                <p className="text-[11px] sm:text-xs text-neutral-500 mt-0.5 truncate">Official PDF Document · Code &amp; Systems</p>
+              <div className="no-print flex flex-wrap items-center justify-center gap-2 pt-2">
+                <a
+                  href={`mailto:${profile.email}`}
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-xs font-medium text-primary-foreground shadow-2xs transition-opacity hover:opacity-90"
+                >
+                  <Mail className="size-3.5" aria-hidden="true" />
+                  <span>Send Email</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setIsModalOpen(true)}
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-border bg-background px-4 py-2 text-xs font-medium text-foreground transition-colors hover:bg-muted"
+                >
+                  <Download className="size-3.5" aria-hidden="true" />
+                  <span>Download PDF</span>
+                </button>
               </div>
             </div>
-            <IconDownload size={20} className="text-neutral-500 group-hover:text-black transition shrink-0" />
-          </a>
-        </div>
-
-        {/* ── SECTION: Outbound Links ── */}
-        <div className="pt-4 sm:pt-6 border-t border-neutral-300/90">
-          <p className="text-xs font-bold uppercase tracking-wider text-neutral-400 mb-2.5 sm:mb-3">
-            Connect &amp; Profiles
-          </p>
-          <div className="flex flex-wrap items-center gap-x-4 sm:gap-x-6 gap-y-2 text-xs sm:text-sm text-neutral-700">
-            <a
-              href="https://github.com/AbinVarghexe"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-semibold hover:text-black transition"
-            >
-              <IconArrowUpRight size={15} className="text-black shrink-0" />
-              <span>GitHub</span>
-            </a>
-            <a
-              href="https://www.linkedin.com/in/toabinvarghese"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-semibold hover:text-black transition"
-            >
-              <IconArrowUpRight size={15} className="text-black shrink-0" />
-              <span>LinkedIn</span>
-            </a>
-            <a
-              href="https://www.behance.net/toabinvarghese"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-semibold hover:text-black transition"
-            >
-              <IconArrowUpRight size={15} className="text-black shrink-0" />
-              <span>Behance</span>
-            </a>
-            <a
-              href="mailto:abinnnvarghese@gmail.com"
-              className="inline-flex items-center gap-1 font-semibold hover:text-black transition"
-            >
-              <IconArrowUpRight size={15} className="text-black shrink-0" />
-              <span>Email</span>
-            </a>
-            <a
-              href="tel:+916282824259"
-              className="inline-flex items-center gap-1 font-semibold hover:text-black transition"
-            >
-              <IconArrowUpRight size={15} className="text-black shrink-0" />
-              <span>+91 6282824259</span>
-            </a>
           </div>
-        </div>
-      </motion.div>
+        </section>
+      </main>
 
-      {/* ── 5. Interactive Download Modal ── */}
+      <DockNav onOpenResumeModal={() => setIsModalOpen(true)} />
+
       <ResumeDownloadModal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
       />
-    </ResumePaperLayout>
+    </div>
   );
 }
