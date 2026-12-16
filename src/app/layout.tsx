@@ -1,32 +1,33 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const plusJakarta = Plus_Jakarta_Sans({
+const geistSans = Geist({
   subsets: ["latin"],
-  variable: "--font-sans",
+  variable: "--font-geist-sans",
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const geistMono = Geist_Mono({
   subsets: ["latin"],
-  variable: "--font-mono",
+  variable: "--font-geist-mono",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Abin Varghese — Full-Stack Engineer & UI/UX Designer | Resume",
+  title: "Abin Varghese — Frontend & Full Stack Developer | Resume",
   description:
-    "Interactive resume and credentials of Abin Varghese — Front-End Developer, UI/UX Designer, and smart hackathon winner from Kerala, India. Explore work history, achievements, and download official PDF resumes.",
+    "Resume and credentials of Abin Varghese — Frontend & Full Stack Developer building production React, Next.js, Tailwind CSS, Firebase, cloud, and AI/ML products from Kerala, India.",
   metadataBase: new URL("https://resume.abinvarghese.app"),
   keywords: [
+    "Abin Varghese",
     "Abin Varghese Resume",
-    "Abin Varghese CV",
-    "Front-End Developer Resume",
-    "UI/UX Designer Resume",
+    "Frontend Developer",
+    "Full Stack Developer",
+    "Next.js Developer",
+    "React Developer",
     "Amal Jyothi College of Engineering",
-    "NASA Space Apps Winner",
-    "Next.js Developer India",
+    "NASA Space Apps Challenge",
   ],
   authors: [{ name: "Abin Varghese", url: "https://abinvarghese.app" }],
   creator: "Abin Varghese",
@@ -34,25 +35,26 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://resume.abinvarghese.app",
-    title: "Abin Varghese — Full-Stack Engineer & UI/UX Designer | Resume",
+    title: "Abin Varghese — Frontend & Full Stack Developer | Resume",
     description:
-      "Interactive resume and official documents of Abin Varghese — Front-End Developer & UI/UX Designer.",
+      "Resume of Abin Varghese — Frontend & Full Stack Developer with 2+ years shipping React, Next.js, cloud, and AI/ML products.",
     siteName: "Abin Varghese Resume",
     images: [
       {
         url: "/profile.jpg",
         width: 1200,
-        height: 630,
-        alt: "Abin Varghese Resume",
+        height: 1200,
+        alt: "Abin Varghese",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Abin Varghese — Resume & Credentials",
+    title: "Abin Varghese — Frontend & Full Stack Developer",
     description:
-      "Interactive resume of Abin Varghese — Front-End Developer & UI/UX Designer.",
+      "Resume and credentials of Abin Varghese — Frontend & Full Stack Developer.",
     creator: "@toabinvarghese",
+    images: ["/profile.jpg"],
   },
   icons: {
     icon: "/Logo.svg",
@@ -62,10 +64,26 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#fbf9f4",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
+  ],
   width: "device-width",
   initialScale: 1,
 };
+
+const themeInitScript = `
+(function() {
+  try {
+    var stored = localStorage.getItem('resume-theme');
+    if (stored === 'dark') {
+      document.documentElement.classList.add('dark');
+    } else if (stored === 'light') {
+      document.documentElement.classList.remove('dark');
+    }
+  } catch (e) {}
+})();
+`;
 
 export default function RootLayout({
   children,
@@ -73,8 +91,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${plusJakarta.variable} ${jetbrainsMono.variable}`}>
-      <body className="font-sans antialiased text-neutral-900 bg-neutral-950">
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${geistSans.variable} ${geistMono.variable}`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body className="min-h-screen bg-background font-sans text-foreground antialiased">
         {children}
       </body>
     </html>
