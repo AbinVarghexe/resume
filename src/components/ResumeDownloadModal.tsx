@@ -149,8 +149,8 @@ export default function ResumeDownloadModal({
               >
                 {copied ? (
                   <>
-                    <Check className="size-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
-                    <span className="text-emerald-600 dark:text-emerald-400">Copied</span>
+                    <Check className="size-3.5 text-emerald-600" aria-hidden="true" />
+                    <span className="text-emerald-600">Copied</span>
                   </>
                 ) : (
                   <>
