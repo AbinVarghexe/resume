@@ -9,7 +9,7 @@ import {
   useTransform,
   type MotionValue,
 } from "framer-motion";
-import { FileDown, Globe, Home, Mail, Moon, Sun } from "lucide-react";
+import { FileDown, Globe, Home, Mail } from "lucide-react";
 import {
   IconBrandBehance,
   IconBrandGithub,
@@ -56,7 +56,7 @@ function DockButton({
   });
 
   const baseClass =
-    "group relative flex size-8.5 sm:size-10 items-center justify-center rounded-full border border-border bg-background text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+    "group relative flex size-9 sm:size-10 items-center justify-center rounded-full border border-border bg-white/95 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
   const tooltip = (
     <span className="pointer-events-none absolute -top-9 left-1/2 hidden -translate-x-1/2 whitespace-nowrap rounded-md border border-border bg-primary px-2 py-0.5 text-[11px] font-medium text-primary-foreground opacity-0 shadow-sm transition-opacity duration-150 group-hover:opacity-100 sm:block">
@@ -108,28 +108,15 @@ function DockButton({
 
 export default function DockNav({ onOpenResumeModal }: DockNavProps) {
   const mouseX = useMotionValue(Infinity);
-  const [isDark, setIsDark] = useState(false);
   const [canMagnify, setCanMagnify] = useState(false);
 
   useEffect(() => {
-    setIsDark(document.documentElement.classList.contains("dark"));
     const mq = window.matchMedia("(hover: hover) and (pointer: fine)");
     setCanMagnify(mq.matches);
     const onChange = (e: MediaQueryListEvent) => setCanMagnify(e.matches);
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);
   }, []);
-
-  const toggleTheme = () => {
-    const nextDark = !isDark;
-    setIsDark(nextDark);
-    document.documentElement.classList.toggle("dark", nextDark);
-    try {
-      localStorage.setItem("resume-theme", nextDark ? "dark" : "light");
-    } catch {
-      // Ignore storage write errors in private browsing.
-    }
-  };
 
   return (
     <div className="no-print pointer-events-none fixed inset-x-0 bottom-4 z-30 flex justify-center px-3">
@@ -139,7 +126,7 @@ export default function DockNav({ onOpenResumeModal }: DockNavProps) {
           if (canMagnify && e.pointerType === "mouse") mouseX.set(e.pageX);
         }}
         onPointerLeave={() => mouseX.set(Infinity)}
-        className="pointer-events-auto flex h-12.5 w-fit max-w-full items-center gap-1 rounded-full border border-border bg-card/90 px-2 shadow-[0_0_16px_4px_rgba(0,0,0,0.06)] backdrop-blur-2xl dark:shadow-[0_0_20px_4px_rgba(0,0,0,0.45)] sm:h-14 sm:gap-1.5 sm:px-2.5"
+        className="pointer-events-auto flex h-12.5 w-fit max-w-full items-center gap-1 rounded-full border border-[#e5e1d3] bg-white/92 px-2 shadow-[0_8px_28px_rgba(0,0,0,0.18)] backdrop-blur-2xl sm:h-14 sm:gap-1.5 sm:px-2.5"
       >
         <DockButton label="Top" href="#top" mouseX={mouseX} enableMagnify={canMagnify}>
           <Home className="size-4 sm:size-4.5" aria-hidden="true" />
@@ -205,19 +192,6 @@ export default function DockNav({ onOpenResumeModal }: DockNavProps) {
           enableMagnify={canMagnify}
         >
           <FileDown className="size-4 sm:size-4.5" aria-hidden="true" />
-        </DockButton>
-
-        <DockButton
-          label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-          onClick={toggleTheme}
-          mouseX={mouseX}
-          enableMagnify={canMagnify}
-        >
-          {isDark ? (
-            <Sun className="size-4 sm:size-4.5" aria-hidden="true" />
-          ) : (
-            <Moon className="size-4 sm:size-4.5" aria-hidden="true" />
-          )}
         </DockButton>
       </nav>
     </div>

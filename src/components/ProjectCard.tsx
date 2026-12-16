@@ -12,16 +12,16 @@ export default function ProjectCard({ project, className = "" }: ProjectCardProp
 
   return (
     <article
-      className={`group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card transition-all duration-200 hover:ring-2 hover:ring-muted ${className}`}
+      className={`group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-white/85 transition-all duration-200 hover:ring-2 hover:ring-black/5 ${className}`}
     >
       {/* Top Architectural Preview Strip (Magic UI-inspired card header with floating action pills) */}
-      <div className="relative flex items-center justify-between gap-2 border-b border-border bg-muted/40 px-4 py-3.5">
+      <div className="relative flex items-center justify-between gap-2 border-b border-border bg-muted/55 px-4 py-3.5">
         <div
           aria-hidden="true"
           className="bg-dot-grid pointer-events-none absolute inset-0 text-foreground/[0.06]"
         />
         <div className="relative z-10 flex items-center gap-2 min-w-0">
-          <span className="truncate rounded-md border border-border bg-background/90 px-2 py-0.5 font-mono text-[11px] font-medium text-muted-foreground">
+          <span className="truncate rounded-md border border-border bg-white/95 px-2 py-0.5 font-mono text-[11px] font-medium text-muted-foreground">
             {project.context}
           </span>
           <span className="hidden xs:inline-flex truncate rounded-md bg-secondary px-2 py-0.5 font-mono text-[11px] font-medium text-secondary-foreground">
@@ -97,7 +97,7 @@ export default function ProjectCard({ project, className = "" }: ProjectCardProp
           {project.tech.map((item) => (
             <span
               key={item}
-              className="inline-flex h-6 w-fit items-center rounded-md border border-border bg-background px-2 text-[11px] font-medium text-foreground"
+              className="inline-flex h-6 w-fit items-center rounded-md border border-border bg-white px-2 text-[11px] font-medium text-foreground"
             >
               {item}
             </span>

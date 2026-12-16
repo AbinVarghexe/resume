@@ -2,69 +2,42 @@ interface SkillIconProps {
   name: string;
 }
 
-const SHARED_SKILLICON: Record<string, string> = {
-  JavaScript: "js",
-  C: "c",
-  HTML: "html",
-  CSS: "css",
-  Docker: "docker",
-  Git: "git",
-  Photoshop: "ps",
-  Illustrator: "ai",
-  "Premiere Pro": "pr",
-};
-
-const THEMED_SKILLICON: Record<string, string> = {
-  Python: "py",
-  React: "react",
-  "Next.js": "nextjs",
-  "Tailwind CSS": "tailwind",
-  "Material-UI": "materialui",
-  Vite: "vite",
-  TensorFlow: "tensorflow",
-  AWS: "aws",
-  "CI/CD": "githubactions",
-  Vercel: "vercel",
-  Firebase: "firebase",
-  "Machine Learning": "sklearn",
-  "Deep Learning": "pytorch",
-  Figma: "figma",
-  Blender: "blender",
+const SKILLICON_FILE: Record<string, string> = {
+  JavaScript: "/skills/js.svg",
+  Python: "/skills/py-light.svg",
+  C: "/skills/c.svg",
+  HTML: "/skills/html.svg",
+  CSS: "/skills/css.svg",
+  React: "/skills/react-light.svg",
+  "Next.js": "/skills/nextjs-light.svg",
+  "Tailwind CSS": "/skills/tailwind-light.svg",
+  "Material-UI": "/skills/materialui-light.svg",
+  Vite: "/skills/vite-light.svg",
+  TensorFlow: "/skills/tensorflow-light.svg",
+  AWS: "/skills/aws-light.svg",
+  Docker: "/skills/docker.svg",
+  "CI/CD": "/skills/githubactions-light.svg",
+  Git: "/skills/git.svg",
+  Vercel: "/skills/vercel-light.svg",
+  Firebase: "/skills/firebase-light.svg",
+  "Machine Learning": "/skills/sklearn-light.svg",
+  "Deep Learning": "/skills/pytorch-light.svg",
+  Figma: "/skills/figma-light.svg",
+  Photoshop: "/skills/ps.svg",
+  Illustrator: "/skills/ai.svg",
+  "Premiere Pro": "/skills/pr.svg",
+  Blender: "/skills/blender-light.svg",
 };
 
 export default function SkillIcon({ name }: SkillIconProps) {
   const cls = "size-4 shrink-0 rounded-[4px]";
+  const src = SKILLICON_FILE[name];
 
-  const sharedId = SHARED_SKILLICON[name];
-  if (sharedId) {
+  if (src) {
     return (
       // Local SVG icon from skillicons.dev
       // eslint-disable-next-line @next/next/no-img-element
-      <img src={`/skills/${sharedId}.svg`} alt="" width={16} height={16} className={cls} />
-    );
-  }
-
-  const themedId = THEMED_SKILLICON[name];
-  if (themedId) {
-    return (
-      <>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={`/skills/${themedId}-light.svg`}
-          alt=""
-          width={16}
-          height={16}
-          className={`${cls} dark:hidden`}
-        />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={`/skills/${themedId}-dark.svg`}
-          alt=""
-          width={16}
-          height={16}
-          className={`${cls} hidden dark:inline-block`}
-        />
-      </>
+      <img src={src} alt="" width={16} height={16} className={cls} />
     );
   }
 

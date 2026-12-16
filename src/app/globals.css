@@ -1,35 +1,18 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
-
 :root {
-  --background: #ffffff;
+  --background: #faf8f4;
   --foreground: #09090b;
   --card: #ffffff;
   --card-foreground: #09090b;
   --primary: #18181b;
   --primary-foreground: #fafafa;
-  --secondary: #f4f4f5;
+  --secondary: #f2efe6;
   --secondary-foreground: #18181b;
-  --muted: #f4f4f5;
-  --muted-foreground: #71717a;
-  --border: #e4e4e7;
+  --muted: #f2efe6;
+  --muted-foreground: #52525b;
+  --border: #e5e1d3;
   --ring: #18181b;
-}
-
-.dark {
-  --background: #0a0a0a;
-  --foreground: #fafafa;
-  --card: #111113;
-  --card-foreground: #fafafa;
-  --primary: #fafafa;
-  --primary-foreground: #09090b;
-  --secondary: #18181b;
-  --secondary-foreground: #fafafa;
-  --muted: #18181b;
-  --muted-foreground: #a1a1aa;
-  --border: #27272a;
-  --ring: #d4d4d8;
 }
 
 @theme inline {
@@ -61,7 +44,7 @@
   }
 
   body {
-    background-color: var(--background);
+    background-color: #121214;
     color: var(--foreground);
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     overflow-x: clip;
@@ -89,9 +72,20 @@
     color: #09090b !important;
   }
 
+  .paper-sheet {
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .paper-container {
+    padding: 0 !important;
+  }
+
   main {
-    padding-top: 0 !important;
-    padding-bottom: 0 !important;
     gap: 1.5rem !important;
   }
 

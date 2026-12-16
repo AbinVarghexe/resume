@@ -155,7 +155,7 @@ export const RESUME_DATA = {
       id: "ajce",
       institution: "Amal Jyothi College of Engineering (Autonomous)",
       degree: "B.Tech in Computer Science & Engineering",
-      cgpa: "CGPA: 7.39",
+      cgpa: "CGPA: 7.54",
       period: "2023 – 2027 (Expected)",
       location: "Kanjirappally, Kerala",
       logo: "/logos/ajce.png",
