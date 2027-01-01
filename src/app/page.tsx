@@ -156,7 +156,26 @@ export default function ResumePage() {
             </div>
           </section>
 
-          {/* ── 5. Skills ── */}
+          {/* ── 5. Projects ── */}
+          <section id="projects" className="flex flex-col gap-y-8 pt-2">
+            <SectionDivider
+              badge="My Projects"
+              title="Featured Projects"
+              description="Production dashboards, localization-ready web platforms, and campus engineering builds."
+            />
+
+            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+              {projects.map((project) => (
+                <ProjectCard
+                  key={project.id}
+                  project={project}
+                  className={project.featured ? "sm:col-span-2" : ""}
+                />
+              ))}
+            </div>
+          </section>
+
+          {/* ── 6. Skills ── */}
           <section id="skills" className="flex flex-col gap-y-4">
             <h2 className="text-xl font-bold tracking-tight text-foreground">
               Skills
@@ -179,25 +198,6 @@ export default function ResumePage() {
                     ))}
                   </div>
                 </div>
-              ))}
-            </div>
-          </section>
-
-          {/* ── 6. Projects ── */}
-          <section id="projects" className="flex flex-col gap-y-8 pt-2">
-            <SectionDivider
-              badge="My Projects"
-              title="Featured Projects"
-              description="Production dashboards, localization-ready web platforms, and campus engineering builds."
-            />
-
-            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-              {projects.map((project) => (
-                <ProjectCard
-                  key={project.id}
-                  project={project}
-                  className={project.featured ? "sm:col-span-2" : ""}
-                />
               ))}
             </div>
           </section>

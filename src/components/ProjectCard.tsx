@@ -1,6 +1,7 @@
 import { ArrowUpRight, Globe } from "lucide-react";
 import { IconBrandGithub } from "@tabler/icons-react";
 import type { ProjectItem } from "@/data/resume";
+import SkillIcon from "@/components/SkillIcon";
 
 interface ProjectCardProps {
   project: ProjectItem;
@@ -15,13 +16,13 @@ export default function ProjectCard({ project, className = "" }: ProjectCardProp
       className={`group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-white/85 transition-all duration-200 hover:ring-2 hover:ring-black/5 ${className}`}
     >
       {/* Top Architectural Preview Strip (Magic UI-inspired card header with floating action pills) */}
-      <div className="relative flex items-center justify-between gap-2 border-b border-border bg-muted/55 px-4 py-3.5">
+      <div className="relative flex flex-wrap items-center justify-between gap-2 border-b border-border bg-muted/55 px-4 py-3.5">
         <div
           aria-hidden="true"
           className="bg-dot-grid pointer-events-none absolute inset-0 text-foreground/[0.06]"
         />
         <div className="relative z-10 flex items-center gap-2 min-w-0">
-          <span className="truncate rounded-md border border-border bg-white/95 px-2 py-0.5 font-mono text-[11px] font-medium text-muted-foreground">
+          <span className="whitespace-nowrap rounded-md border border-border bg-white/95 px-2 py-0.5 font-mono text-[11px] font-medium text-muted-foreground">
             {project.context}
           </span>
           <span className="hidden xs:inline-flex truncate rounded-md bg-secondary px-2 py-0.5 font-mono text-[11px] font-medium text-secondary-foreground">
@@ -48,15 +49,19 @@ export default function ProjectCard({ project, className = "" }: ProjectCardProp
             className="inline-flex items-center gap-1 rounded-md bg-primary px-2.5 py-1 text-[11px] font-semibold text-primary-foreground shadow-2xs transition-opacity hover:opacity-90"
           >
             <IconBrandGithub className="size-3" aria-hidden="true" />
-            <span>Source</span>
+            <span>GitHub</span>
           </a>
         </div>
       </div>
 
       {/* Card Body */}
       <div className="flex flex-1 flex-col gap-3 p-5">
-        <div className="flex items-start justify-between gap-3">
-          <div>
+        <div className="flex flex-wrap items-start gap-3">
+          <span className="flex size-16 shrink-0 items-center justify-center rounded-xl border border-border bg-white p-1.5">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={project.logo} alt="" className="h-full w-full object-contain" />
+          </span>
+          <div className="min-w-0 flex-1 basis-[calc(100%-2.5rem)]">
             <h3 className="text-[15px] font-semibold leading-snug text-foreground">
               <a
                 href={primaryHref}
@@ -97,8 +102,9 @@ export default function ProjectCard({ project, className = "" }: ProjectCardProp
           {project.tech.map((item) => (
             <span
               key={item}
-              className="inline-flex h-6 w-fit items-center rounded-md border border-border bg-white px-2 text-[11px] font-medium text-foreground"
+              className="inline-flex h-6 w-fit items-center gap-1 rounded-md border border-border bg-white px-2 text-[11px] font-medium text-foreground"
             >
+              <SkillIcon name={item} />
               {item}
             </span>
           ))}
