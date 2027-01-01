@@ -56,16 +56,12 @@ export default function ProjectCard({ project, className = "" }: ProjectCardProp
 
       {/* Card Body */}
       <div className="flex flex-1 flex-col gap-3 p-5">
-        <div className="flex items-start gap-3">
-          <span
-            className={`flex h-10 shrink-0 items-center justify-center rounded-xl border border-border bg-white p-1.5 ${
-              project.logo.includes("/projects/") ? "w-20" : "w-10"
-            }`}
-          >
+        <div className="flex flex-wrap items-start gap-3">
+          <span className="flex size-16 shrink-0 items-center justify-center rounded-xl border border-border bg-white p-1.5">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={project.logo} alt="" className="h-full w-full object-contain" />
           </span>
-          <div className="min-w-0 flex-1">
+          <div className="min-w-0 flex-1 basis-[calc(100%-2.5rem)]">
             <h3 className="text-[15px] font-semibold leading-snug text-foreground">
               <a
                 href={primaryHref}
