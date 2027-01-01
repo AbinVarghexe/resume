@@ -35,6 +35,7 @@ export interface ProjectItem {
   year: string;
   metric: string;
   featured?: boolean;
+  logo: string;
   repoUrl: string;
   repoLabel: string;
   liveUrl?: string;
@@ -211,6 +212,7 @@ export const RESUME_DATA = {
   projects: [
     {
       id: "lightsuvara",
+      logo: "/logos/projects/lightsuvara.png",
       title: "LightSuvara Educational Management Admin Dashboard",
       context: "Team Project",
       year: "2026",
@@ -227,13 +229,14 @@ export const RESUME_DATA = {
     },
     {
       id: "blaupunkt-ev",
+      logo: "/logos/projects/blaupunkt.svg",
       title: "Blaupunkt EV",
       context: "INCIAL",
       year: "2025",
       metric: "International Markets",
       repoUrl: "https://github.com/AbinVarghexe/Blaupunkt-Main",
       repoLabel: "github.com/AbinVarghexe/Blaupunkt-Main",
-      liveUrl: "https://blaupunkt-main.vercel.app",
+      liveUrl: "https://blaupunkt-ev.com",
       highlights: [
         "Built a localization-ready product catalog and contact platform serving international markets.",
         "Integrated Resend-powered email workflows and PDF generation (PDF-lib).",
@@ -241,7 +244,38 @@ export const RESUME_DATA = {
       tech: ["Next.js", "React", "Tailwind CSS", "next-intl", "Framer Motion"],
     },
     {
+      id: "rc-vehicle",
+      logo: "/logos/ajce.png",
+      title: "Autonomous RC Vehicle",
+      context: "VLSI Minor",
+      year: "2026",
+      metric: "Team of Five",
+      repoUrl: "https://github.com/AbinVarghexe/rccar",
+      repoLabel: "github.com/AbinVarghexe/rccar",
+      highlights: [
+        "A self driving four wheel car on a Raspberry Pi 4 that processes its camera feed on board, without the cloud.",
+        "Follows lanes and ArUco markers, detects objects with YOLOv8 and stops before obstacles using an ultrasonic sensor.",
+      ],
+      tech: ["Raspberry Pi 4", "Python", "OpenCV", "YOLOv8", "Flask"],
+    },
+    {
+      id: "drone-swarm",
+      logo: "/logos/ajce.png",
+      title: "Autonomous Drone Swarm for Disaster Response",
+      context: "B.Tech Project",
+      year: "2025 – 2026",
+      metric: "Simulation",
+      repoUrl: "https://github.com/AbinVarghexe/SARAS-Swarm-System",
+      repoLabel: "github.com/AbinVarghexe/SARAS-Swarm-System",
+      highlights: [
+        "A swarm simulation that splits a disaster area into sectors, assigns them to drones by auction and reassigns them if one drops out.",
+        "Includes a web ground station for the operator. A research paper on the system is in preparation.",
+      ],
+      tech: ["Python", "YOLOv8", "ONNX", "MAVLink"],
+    },
+    {
       id: "internhub",
+      logo: "/logos/projects/internhub.png",
       title: "InternHub AJCE: Centralized Internship Platform",
       context: "INCIAL",
       year: "2024",
